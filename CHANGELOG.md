@@ -5,6 +5,12 @@ Dates follow the project commit history.
 
 ## Hmkkk69's contributions (hmk8386's contributions and commits)
 
+## 2026-12-02
+
+- Design: a complete editorial refresh. Warm paper, cove green and a self-hosted Newsreader serif replace the old flat look, while IBM Plex Mono stays on the editor and interface chrome. The writing canvas, toolbar, status bar, menus, dialogs and first-run page were rebuilt around one quiet, full-height layout.
+- UX: line icons, a visible New note action, live setting values and filled range tracks. Line width is now a readable measure in `ch` instead of padding, and the reading view always uses the serif face so the editor font choice stays an editor choice.
+- PWA: refreshed app icon, install screenshots and theme colors to match the new palette; the Newsreader files are self-hosted, cached and covered by the build hash.
+
 ## 2026-10-18
 
 - UX: deleting an empty note now warns that it will be deleted permanently, with a "Don't remind me next time & delete" button that disables the notice for good.

@@ -20,7 +20,7 @@
 	<meta name="twitter:title" content="TextCove">
 	<meta name="twitter:description" content="A fast, private notepad that lives in your browser. Offline-ready, auto-saved, with markdown preview and search.">
 	<meta name="twitter:image" content="https://tc.hmkkk.qzz.io/assets/screenshot-wide.png">
-	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
 	<meta name="mobile-web-app-capable" content="yes">
@@ -28,6 +28,7 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
 	<meta name="apple-mobile-web-app-title" content="TextCove">
 	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="preload" href="assets/Newsreader-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="manifest" href="manifest.webmanifest">
 	<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -37,113 +38,159 @@
 	<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TextCove","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"},"url":"https://tc.hmkkk.qzz.io/"}</script>
 	<link href="app.css" rel="stylesheet">
 </head>
-<body>
+<body class="app">
 <a class="skip-link" href="#fileContent">Skip to editor</a>
-<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="logo" viewBox="0 0 512 512" data-title="TextCove logo"><rect x="32" y="32" width="448" height="448" rx="64" fill="none" stroke="currentColor" stroke-width="32"/><rect x="112" y="160" width="288" height="24" rx="12" fill="currentColor"/><rect x="112" y="232" width="288" height="24" rx="12" fill="currentColor"/><rect x="112" y="304" width="288" height="24" rx="12" fill="currentColor"/><circle cx="112" cy="376" r="14"/><rect x="142" y="364" width="228" height="24" rx="12" fill="currentColor"/></symbol><symbol id="icon-delete" viewBox="0 0 24 24" data-title="delete"><path d="M6 19c0 1.105 0.895 2 2 2h8c1.105 0 2-0.895 2-2v-12h-12v12zM19 4h-3.5l-1-1h-5l-1 1h-3.5v2h14v-2z"></path></symbol><symbol id="icon-info-outline" viewBox="0 0 24 24" data-title="info-outline"><path d="M11 17h2v-6h-2v6zM12 2c-5.525 0-10 4.475-10 10s4.475 10 10 10 10-4.475 10-10-4.475-10-10-10zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2v-2h-2v2z"></path></symbol><symbol id="icon-invert-colors" viewBox="0 0 24 24" data-title="invert-colors"><path d="M17.655 7.93l-5.655-5.66-5.655 5.66c-3.125 3.125-3.125 8.19 0 11.315 1.56 1.56 3.61 2.345 5.655 2.345s4.095-0.78 5.655-2.345c3.125-3.125 3.125-8.19 0-11.315zM12 19.585c-1.605 0-3.11-0.625-4.24-1.76-1.135-1.13-1.76-2.635-1.76-4.24s0.625-3.11 1.76-4.245l4.24-4.24v14.485z"></path></symbol><symbol id="icon-file-download" viewBox="0 0 24 24" data-title="file-download"><path d="M19 9h-4v-6h-6v6h-4l7 7 7-7zM5 18v2h14v-2h-14z"></path></symbol><symbol id="icon-settings" viewBox="0 0 24 24" data-title="settings"><path d="M19.43 12.975c0.040-0.32 0.070-0.645 0.070-0.975s-0.030-0.655-0.070-0.975l2.115-1.655c0.19-0.15 0.245-0.42 0.12-0.64l-2-3.465c-0.125-0.215-0.385-0.305-0.61-0.215l-2.49 1.005c-0.515-0.395-1.080-0.73-1.69-0.985l-0.375-2.65c-0.045-0.235-0.25-0.42-0.5-0.42h-4c-0.25 0-0.455 0.185-0.495 0.42l-0.375 2.65c-0.61 0.255-1.175 0.585-1.69 0.985l-2.49-1.005c-0.225-0.085-0.485 0-0.61 0.215l-2 3.465c-0.125 0.215-0.070 0.485 0.12 0.64l2.11 1.655c-0.040 0.32-0.070 0.645-0.070 0.975s0.030 0.655 0.070 0.975l-2.11 1.655c-0.19 0.15-0.245 0.42-0.12 0.64l2 3.465c0.125 0.215 0.385 0.305 0.61 0.215l2.49-1.005c0.515 0.395 1.080 0.73 1.69 0.985l0.375 2.65c0.040 0.235 0.245 0.42 0.495 0.42h4c0.25 0 0.455-0.185 0.495-0.42l0.375-2.65c0.61-0.255 1.175-0.585 1.69-0.985l2.49 1.005c0.225 0.085 0.485 0 0.61-0.215l2-3.465c0.125-0.215 0.070-0.485-0.12-0.64l-2.11-1.655zM12 15.5c-1.935 0-3.5-1.565-3.5-3.5s1.565-3.5 3.5-3.5 3.5 1.565 3.5 3.5-1.565 3.5-3.5 3.5z"></path></symbol><symbol id="icon-refresh" viewBox="0 0 24 24" data-title="refresh"><path d="M17.65 6.35c-1.445-1.45-3.44-2.35-5.65-2.35-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.725 0 6.845-2.55 7.73-6h-2.080c-0.825 2.33-3.035 4-5.65 4-3.315 0-6-2.685-6-6s2.685-6 6-6c1.655 0 3.14 0.69 4.225 1.775l-3.225 3.225h7v-7l-2.35 2.35z"></path></symbol><symbol id="icon-notes" viewBox="0 0 24 24" data-title="notes"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"></path></symbol><symbol id="icon-format-size" viewBox="0 0 24 24" data-title="format-size"><path d="M9 4v3h5v12h3v-12h5v-3h-13zM3 12h3v7h3v-7h3v-3h-9v3z"></path></symbol><symbol id="icon-format-line-spacing" viewBox="0 0 24 24" data-title="format-line-spacing"><path d="M6 7h2.5l-3.5-3.5-3.5 3.5h2.5v10h-2.5l3.5 3.5 3.5-3.5h-2.5v-10zM10 5v2h12v-2h-12zM10 19h12v-2h-12v2zM10 13h12v-2h-12v2z"></path></symbol><symbol id="icon-wrap-text" viewBox="0 0 24 24" data-title="wrap-text"><path d="M4 19h6v-2h-6v2zM20 5h-16v2h16v-2zM17 11h-13v2h13.25c1.105 0 2 0.895 2 2s-0.895 2-2 2h-2.25v-2l-3 3 3 3v-2h2c2.205 0 4-1.795 4-4s-1.795-4-4-4z"></path></symbol><symbol id="icon-preview" viewBox="0 0 24 24" data-title="preview"><path d="M12 4.5c-4.5 0-8.5 2.9-10 7.5 1.5 4.6 5.5 7.5 10 7.5s8.5-2.9 10-7.5c-1.5-4.6-5.5-7.5-10-7.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zM12 9c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"></path></symbol><symbol id="icon-copy" viewBox="0 0 24 24" data-title="copy"><path d="M16 1H4c-1.1 0-2 0.9-2 2v14h2V3h12V1zM19 5H8c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h11c1.1 0 2-0.9 2-2V7c0-1.1-0.9-2-2-2zM19 21H8V7h11v14z"></path></symbol><symbol id="logo" viewBox="0 0 48 48" data-title="SimpleJot"><path d="M12 1c-1.5 0-2.2 1.5-2 2.7V5H4C2.6 5 1.7 6.4 2 7.7v37.5c0 1.4 1.7 2 3 1.8H44c1.4 0 2-1.7 1.8-3V7c0-1.4-1.7-2-3-1.8h-5V2.4c-.3-.8-1.2-1.5-2-1.4-1.5 0-2.2 1.5-2 2.7V5h-8V2.4c-.3-.8-1.2-1.5-2-1.4-1.5 0-2.2 1.5-2 2.7V5h-8V2.4c-.3-.8-1.2-1.5-2-1.4zM6 9h4v4.4c.3 1.8 3 2.2 3.8.5.4-1.6 0-3.2.2-4.7V9h8v4.4c.3 1.8 3 2.2 3.8.5.4-1.6 0-3.2.2-4.7V9h8v4.4c.3 1.8 3 2.2 3.8.5.4-1.6 0-3.2.2-4.7V9h4v34H6V9zm28.6 10H11.8c-1.8 0-2.6 2.7-1 3.7 1.2.6 2.8.2 4 .3h21.6c1.8-.3 2.2-3 .5-3.8-.8-.2-1.6-.2-2.4-.2zm0 8H11.8c-1.8 0-2.6 2.7-1 3.7 1.2.6 2.8.2 4 .3h21.6c1.8-.3 2.2-3 .5-3.8-.8-.2-1.6-.2-2.4-.2zm0 8H11.8c-1.8 0-2.6 2.7-1 3.7 1.2.6 2.8.2 4 .3h21.6c1.8-.3 2.2-3 .5-3.8-.8-.2-1.6-.2-2.4-.2z"/></symbol></defs></svg>
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="logo" viewBox="0 0 24 24" data-title="TextCove logo" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h9L19 8v12.5H5.5z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 11.5h7"/><path d="M8.5 15h7"/><path d="M8.5 18.5h3"/><circle cx="14.5" cy="18.5" r="1.1" fill="currentColor" stroke="none"/></symbol><symbol id="icon-file-download" viewBox="0 0 24 24" data-title="save" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 17v2.5h14V17"/></symbol><symbol id="icon-preview" viewBox="0 0 24 24" data-title="preview" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.75"/></symbol><symbol id="icon-copy" viewBox="0 0 24 24" data-title="copy" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol><symbol id="icon-delete" viewBox="0 0 24 24" data-title="delete" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5"/><path d="M14 11v5"/></symbol><symbol id="icon-notes" viewBox="0 0 24 24" data-title="notes" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h11"/><path d="M8 12h11"/><path d="M8 18h11"/><circle cx="4.5" cy="6" r=".9" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="icon-settings" viewBox="0 0 24 24" data-title="settings" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M17 7h3"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="icon-info-outline" viewBox="0 0 24 24" data-title="info" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="icon-format-size" viewBox="0 0 24 24" data-title="text size" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9 6l5 12"/><path d="M6.2 14h5.6"/><path d="M16 18V9"/><path d="m14 11 2-2 2 2"/></symbol><symbol id="icon-font" viewBox="0 0 24 24" data-title="editor font" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18 8 6l4.5 12"/><path d="M5.3 14h5.4"/><path d="M15 18v-7a3 3 0 0 1 6 0v7"/><path d="M15 15h6"/></symbol><symbol id="icon-format-line-spacing" viewBox="0 0 24 24" data-title="line height" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12"/><path d="M8 12h12"/><path d="M8 18h12"/><path d="M4 8V4"/><path d="M4 4 2.8 5.2"/><path d="m4 4 1.2 1.2"/><path d="M4 16v4"/><path d="m4 20-1.2-1.2"/><path d="m4 20 1.2-1.2"/></symbol><symbol id="icon-wrap-text" viewBox="0 0 24 24" data-title="line width" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 11h12a3 3 0 0 1 0 6h-3"/><path d="m10 14-3 3 3 3"/><path d="M4 20h3"/></symbol><symbol id="icon-invert-colors" viewBox="0 0 24 24" data-title="theme" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" stroke="none"/></symbol><symbol id="icon-plus" viewBox="0 0 24 24" data-title="new note" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></symbol><symbol id="icon-search" viewBox="0 0 24 24" data-title="search" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol><symbol id="icon-tag" viewBox="0 0 24 24" data-title="tag" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5V4.5h6L20 15l-5 5L3.5 10.5Z"/><circle cx="7" cy="8" r="1.2"/></symbol></defs></svg>
 
-<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 24 24" data-title="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(45 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(90 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(135 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(180 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(225 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(270 12 12)"/><rect x="11" y="1.5" width="2" height="4" rx="1" fill="currentColor" transform="rotate(315 12 12)"/></symbol><symbol id="icon-moon" viewBox="0 0 24 24" data-title="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></symbol><symbol id="icon-tag" viewBox="0 -960 960 960" data-title="tag"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h440q19 0 36 8.5t28 23.5l216 288-216 288q-11 15-28 23.5t-36 8.5H160Zm0-80h440l180-240-180-240H160v480Zm220-240Z"/></symbol></defs></svg>
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 24 24" data-title="sun" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.75"/><path d="M12 2.5v2"/><path d="M12 19.5v2"/><path d="M2.5 12h2"/><path d="M19.5 12h2"/><path d="m5.3 5.3 1.4 1.4"/><path d="m17.3 17.3 1.4 1.4"/><path d="m18.7 5.3-1.4 1.4"/><path d="m6.7 17.3-1.4 1.4"/></symbol><symbol id="icon-moon" viewBox="0 0 24 24" data-title="moon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol></defs></svg>
+
 <header role="banner">
 	<nav aria-label="Main">
-		<a href="/" style="font-weight: bold;"><svg class="logo" aria-hidden="true"><use xlink:href="#logo"></use></svg>TextCove</a>
+		<a class="brand" href="./">
+			<svg class="logo" aria-hidden="true"><use xlink:href="#logo"></use></svg>
+			<span class="brand-name">TextCove</span>
+		</a>
+		<div class="title-wrap">
+			<label class="visually-hidden" for="fileName">Note title</label>
+			<input id="fileName" type="text" placeholder="Untitled note" maxlength="120" autocomplete="off">
+		</div>
 		<div class="btn-group" role="toolbar" aria-label="Note actions">
+			<button id="newNoteTop" class="new-note-btn" data-tooltip="New note - Ctrl+N" aria-label="Create a new note"><svg aria-hidden="true"><use xlink:href="#icon-plus"></use></svg><span class="new-note-label">New note</span></button>
+			<span class="toolbar-divider" aria-hidden="true"></span>
 			<button id="save" class="save-btn" data-tooltip="Save / Download (.txt) - Ctrl+S" aria-label="Save note as text file"><svg aria-hidden="true"><use xlink:href="#icon-file-download"></use></svg></button>
 			<button id="previewToggle" class="preview-btn" data-tooltip="Toggle markdown preview" aria-label="Toggle markdown preview" aria-pressed="false"><svg aria-hidden="true"><use xlink:href="#icon-preview"></use></svg></button>
 			<button id="copyNote" class="copy-btn" data-tooltip="Copy note text" aria-label="Copy note text"><svg aria-hidden="true"><use xlink:href="#icon-copy"></use></svg></button>
 			<button id="clear" class="clear-btn" data-tooltip="Move to Trash, Shift-click to delete permanently" aria-label="Delete current note"><svg aria-hidden="true"><use xlink:href="#icon-delete"></use></svg></button>
+			<span class="toolbar-divider" aria-hidden="true"></span>
 			<button id="notes" class="notes-btn" data-tooltip="Notes - Ctrl+K" aria-label="Open notes list" aria-expanded="false" aria-controls="notesMenu"><svg aria-hidden="true"><use xlink:href="#icon-notes"></use></svg></button>
-			<button id="settings" class="settings-btn" data-tooltip="Toggle settings" aria-label="Toggle settings" aria-expanded="false" aria-controls="setMenu"><svg aria-hidden="true"><use xlink:href="#icon-settings"></use></svg></button>
+			<button id="settings" class="settings-btn" data-tooltip="Settings" aria-label="Toggle settings" aria-expanded="false" aria-controls="setMenu"><svg aria-hidden="true"><use xlink:href="#icon-settings"></use></svg></button>
 		</div>
-		<div id="setMenu" class="settings-menu">
+	</nav>
+
+	<div id="setMenu" class="settings-menu" role="dialog" aria-label="Settings">
+		<div class="settings-menu__head">
+			<p class="settings-menu__title">Settings</p>
+			<p class="settings-menu__hint">Text, theme and backups</p>
+		</div>
+		<div class="settings-menu__group">
+			<p class="settings-menu__label">Writing</p>
 			<ul>
 				<li class="settings-menu__item">
-					<svg aria-hidden="true"><use xlink:href="#icon-format-size"></use></svg>
-					<label class="visually-hidden" for="fs">Text size</label>
-					<input type="range" min="1" max="2" value="1" id="fs" step="0.1" data-tooltip="Text size" aria-label="Text size">
+					<div class="setting-head">
+						<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-format-size"></use></svg><label for="fs">Text size</label></span>
+						<output id="fsOut" for="fs">1.0×</output>
+					</div>
+					<input type="range" min="1" max="2" value="1" id="fs" step="0.1" aria-label="Text size">
 				</li>
 				<li class="settings-menu__item">
-					<svg aria-hidden="true"><use xlink:href="#icon-format-line-spacing"></use></svg>
-					<label class="visually-hidden" for="lh">Line height</label>
-					<input type="range" min="1" max="3" value="1.9" id="lh" step="0.1" data-tooltip="Line height" aria-label="Line height">
+					<div class="setting-head">
+						<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-format-line-spacing"></use></svg><label for="lh">Line height</label></span>
+						<output id="lhOut" for="lh">1.9</output>
+					</div>
+					<input type="range" min="1" max="3" value="1.9" id="lh" step="0.1" aria-label="Line height">
 				</li>
 				<li class="settings-menu__item">
-					<svg aria-hidden="true"><use xlink:href="#icon-wrap-text"></use></svg>
-					<label class="visually-hidden" for="lw">Line width</label>
-					<input type="range" min="1" max="20" value="10" id="lw" step="1" data-tooltip="Line width" aria-label="Line width">
+					<div class="setting-head">
+						<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-wrap-text"></use></svg><label for="lw">Line width</label></span>
+						<output id="lwOut" for="lw">10</output>
+					</div>
+					<input type="range" min="1" max="20" value="10" id="lw" step="1" aria-label="Line width">
 				</li>
 				<li class="settings-menu__item">
-					<label class="visually-hidden" for="fontPick">Editor font</label>
-					<select id="fontPick" data-tooltip="Editor font" aria-label="Editor font">
-						<option value="ibm">IBM Plex Mono (Default)</option>
+					<div class="setting-head">
+						<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-font"></use></svg><label for="fontPick">Editor font</label></span>
+					</div>
+					<select id="fontPick" aria-label="Editor font">
+						<option value="ibm">IBM Plex Mono</option>
 						<option value="sysMono">System Mono</option>
 						<option value="consolas">Consolas / Menlo</option>
 						<option value="sysSans">System Sans</option>
 						<option value="serif">Georgia Serif</option>
 					</select>
 				</li>
-				<li class="settings-menu__item">
+			</ul>
+		</div>
+		<div class="settings-menu__group">
+			<p class="settings-menu__label">Appearance</p>
+			<ul>
+				<li class="settings-menu__item settings-menu__item--inline">
+					<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-invert-colors"></use></svg><span>Theme</span></span>
 					<button id="theme" data-tooltip="Toggle theme" aria-label="Toggle dark theme"><svg aria-hidden="true"><use id="themeIcon" href="#icon-moon" xlink:href="#icon-moon"></use></svg></button>
-				</li>
-				<li class="settings-menu__item">
-					<svg aria-hidden="true"><use xlink:href="#icon-file-download"></use></svg>
-					<button id="exportData" data-tooltip="Keep a copy of all notes, please backup !!" aria-label="Keep a copy of all notes, please backup !!">Backup notes (plz)</button>
-				</li>
-				<li class="settings-menu__item">
-					<svg aria-hidden="true"><use xlink:href="#icon-file-download"></use></svg>
-					<button id="importData" data-tooltip="Import notes from a JSON file" aria-label="Import notes from a JSON file">Import notes</button>
-				</li>
-				<li class="settings-menu__item settings-menu__item--compact">
-					<button id="resetSettings" data-tooltip="Reset text settings to defaults" aria-label="Reset text settings to defaults">Reset settings</button>
 				</li>
 			</ul>
 		</div>
-		<label class="visually-hidden" for="fileName">Note title</label>
-		<input id="fileName" type="text" placeholder="Note title..." maxlength="120" autocomplete="off">
-		<div id="notesMenu" class="notes-menu" role="dialog" aria-label="Notes">
-			<div class="notes-tools">
+		<div class="settings-menu__group">
+			<p class="settings-menu__label">Data</p>
+			<ul>
+				<li class="settings-menu__item settings-menu__item--action">
+					<button id="exportData" data-tooltip="Keep a copy of all notes" aria-label="Keep a copy of all notes"><svg aria-hidden="true"><use xlink:href="#icon-file-download"></use></svg><span><strong>Back up notes</strong><small>Keep a copy of everything</small></span></button>
+				</li>
+				<li class="settings-menu__item settings-menu__item--action">
+					<button id="importData" data-tooltip="Import notes from a JSON file" aria-label="Import notes from a JSON file"><svg aria-hidden="true"><use xlink:href="#icon-file-download"></use></svg><span><strong>Import notes</strong><small>Restore from a backup file</small></span></button>
+				</li>
+			</ul>
+		</div>
+		<div class="settings-menu__foot">
+			<button id="resetSettings" data-tooltip="Reset text settings to defaults" aria-label="Reset text settings to defaults">Reset settings</button>
+		</div>
+	</div>
+
+	<div id="notesMenu" class="notes-menu" role="dialog" aria-label="Notes">
+		<div class="notes-menu__head">
+			<p class="notes-menu__title">Notes</p>
+			<p class="notes-menu__hint">Ctrl K</p>
+		</div>
+		<div class="notes-tools">
+			<div class="notes-search">
+				<svg aria-hidden="true"><use xlink:href="#icon-search"></use></svg>
 				<label class="visually-hidden" for="noteSearch">Search notes</label>
-				<input id="noteSearch" type="search" placeholder="Search notes..." autocomplete="off" aria-label="Search notes">
-				<label class="visually-hidden" for="noteSort">Sort notes</label>
-				<select id="noteSort" aria-label="Sort notes">
-					<option value="updated">Last edited</option>
-					<option value="name">Name A-Z</option>
+				<input id="noteSearch" type="search" placeholder="Search notes" autocomplete="off" aria-label="Search notes">
+			</div>
+			<label class="visually-hidden" for="noteSort">Sort notes</label>
+			<select id="noteSort" aria-label="Sort notes">
+				<option value="updated">Last edited</option>
+				<option value="name">Name A-Z</option>
+			</select>
+		</div>
+		<button id="newNote" data-tooltip="Create a new note - Ctrl+N"><svg aria-hidden="true"><use xlink:href="#icon-plus"></use></svg><span>New note</span></button>
+		<ul id="noteList"></ul>
+		<div id="tagPanel" class="tag-panel">
+			<p id="tagMenuNote" class="tag-panel-note">Tags for New note</p>
+			<div id="tagChips" class="tag-chips"></div>
+			<div class="tag-input-row">
+				<label class="visually-hidden" id="tagInputLabel" for="tagInput">Add a tag to the current note</label>
+				<div class="tag-input-wrap">
+					<input id="tagInput" type="text" placeholder="Add a tag" autocomplete="off" aria-labelledby="tagInputLabel">
+					<div id="tagSuggestions" class="tag-suggest" hidden></div>
+				</div>
+				<label class="visually-hidden" for="tagFilter">Filter notes by tag</label>
+				<select id="tagFilter" aria-label="Filter notes by tag">
+					<option value="">All tags</option>
 				</select>
 			</div>
-			<ul id="noteList"></ul>
-			<button id="newNote" data-tooltip="Create a new note - Ctrl+N">+ New note</button>
-			<div id="tagPanel" class="tag-panel">
-				<p id="tagMenuNote" class="tag-panel-note">Tags for New note</p>
-				<div id="tagChips" class="tag-chips"></div>
-				<div class="tag-input-row">
-					<label class="visually-hidden" id="tagInputLabel" for="tagInput">Add a tag to the current note</label>
-					<div class="tag-input-wrap">
-						<input id="tagInput" type="text" placeholder="Add a tag..." autocomplete="off" aria-labelledby="tagInputLabel">
-						<div id="tagSuggestions" class="tag-suggest" hidden></div>
-					</div>
-					<label class="visually-hidden" for="tagFilter">Filter notes by tag</label>
-					<select id="tagFilter" aria-label="Filter notes by tag">
-						<option value="">All tags</option>
-					</select>
-				</div>
-			</div>
-			<ul id="tagList" hidden></ul>
-			<div class="trash-tools"><button id="trashToggle" aria-expanded="false">Trash (<span id="trashCount">0</span>)</button><button id="trashEmpty">Empty</button></div>
-			<ul id="trashList" hidden></ul>
 		</div>
-	</nav>
+		<ul id="tagList" hidden></ul>
+		<div class="trash-tools"><button id="trashToggle" aria-expanded="false">Trash (<span id="trashCount">0</span>)</button><button id="trashEmpty">Empty</button></div>
+		<ul id="trashList" hidden></ul>
+	</div>
 </header>
 
 <div id="homepage" class="overlay active" role="dialog" aria-modal="true" aria-label="Welcome to TextCove">
-	<section>
-		<svg aria-hidden="true"><use xlink:href="#logo"></use></svg>
+	<section class="welcome">
+		<div class="welcome-masthead">
+			<svg aria-hidden="true"><use xlink:href="#logo"></use></svg>
+			<p class="welcome-formerly">Formerly known as SimpleJot</p>
+		</div>
 		<h1>TextCove</h1>
-		<p class="footnote">Formerly known as SimpleJot</p>
-		<p class="footnote">Ownership: Originally created by 2nul, who no longer wishes to continue development. Ownership has been transferred to hmk8386.</p>
-		<p>A quiet notepad with no distractions. Just write, it saves on this device as you go. When something matters, keep a copy with Backup.</p>
-		<p class="offline-tip">Tip: You can use TextCove when offline!</p>
-		<button id="start">Start Writing</button>
-		<p class="footnote">Source code: <a href="//github.com/hmk8386/textcove">hmk8386/textcove</a> - <a href="changelog.html">Changelog</a></p>
-		<p class="footnote">Contact: <a href="mailto:kujouu@proton.me">kujouu@proton.me</a></p>
-		<p class="footnote">Many thanks to <a href="//github.com/syndicatefx">Paulo Nunes</a> for the original <a href="//github.com/syndicatefx/TextPad">TextPad</a> project!</p>
+		<p class="welcome-lede">A quiet notepad with no distractions. Just write, it saves on this device as you go. When something matters, keep a copy with Backup.</p>
+		<p class="welcome-offline offline-tip"><span class="offline-dot" aria-hidden="true"></span>Tip: You can use TextCove when offline!</p>
+		<button id="start">Start writing</button>
+		<div class="welcome-colophon">
+			<p class="footnote">Ownership: Originally created by 2nul, who no longer wishes to continue development. Ownership has been transferred to hmk8386.</p>
+			<p class="footnote">Source code: <a href="//github.com/hmk8386/textcove">hmk8386/textcove</a> - <a href="changelog.html">Changelog</a></p>
+			<p class="footnote">Contact: <a href="mailto:kujouu@proton.me">kujouu@proton.me</a></p>
+			<p class="footnote">Many thanks to <a href="//github.com/syndicatefx">Paulo Nunes</a> for the original <a href="//github.com/syndicatefx/TextPad">TextPad</a> project!</p>
+		</div>
 	</section>
 </div>
 <div id="printTitle" class="print-title" aria-hidden="true"></div>
@@ -153,7 +200,7 @@
 		<button type="button" id="mdHintDismiss" aria-label="Dismiss">&times;</button>
 	</div>
 	<label class="visually-hidden" for="fileContent">Note content</label>
-	<textarea id="fileContent" placeholder="Start Writing..." spellcheck="false"></textarea>
+	<textarea id="fileContent" placeholder="Start writing..." spellcheck="false"></textarea>
 	<div id="preview" class="preview" hidden aria-label="Markdown preview"><div id="previewBody"></div></div>
 </main>
 
@@ -170,7 +217,7 @@
 <input id="fileInput" type="file" accept="application/json,.json" hidden aria-hidden="true" tabindex="-1">
 
 <footer role="contentinfo">
-	<button id="info" class="info-btn" data-tooltip="Info" aria-label="Show info"><svg aria-hidden="true"><use xlink:href="#icon-info-outline"></use></svg></button>
+	<button id="info" class="info-btn" data-tooltip="About TextCove" aria-label="Show info"><svg aria-hidden="true"><use xlink:href="#icon-info-outline"></use></svg></button>
 	<span id="saveStatus" class="save-status" role="status" aria-live="polite" data-state="ready">Ready</span>
 	<button id="storeStatus" class="store-status" data-tooltip="Tap to keep a copy">Saved on this device</button>
 	<span id="netStatus" class="net-status" data-tooltip="TextCove works offline">Tip: You can use TextCove when offline!</span>

@@ -1,19 +1,5 @@
 "use strict";
 document.addEventListener("DOMContentLoaded", function() {
-  document.querySelectorAll(".btn-group button, footer button, section button").forEach(function(button) {
-    button.addEventListener("click", function(e) {
-      var rect = button.getBoundingClientRect();
-      var x = (e.clientX || rect.left + rect.width / 2) - rect.left;
-      var y = (e.clientY || rect.top + rect.height / 2) - rect.top;
-      button.style.setProperty("--ripple-x", x + "px");
-      button.style.setProperty("--ripple-y", y + "px");
-      button.classList.remove("ripple");
-      void button.offsetWidth;
-      button.classList.add("ripple");
-      setTimeout(function() { button.classList.remove("ripple"); }, 450);
-    });
-  });
-
   const title = document.getElementById("fileName");
   const content = document.getElementById("fileContent");
   const start = document.getElementById("start");
@@ -33,11 +19,15 @@ document.addEventListener("DOMContentLoaded", function() {
   let suggestIndex = -1;
   const noteList = document.getElementById("noteList");
   const newNote = document.getElementById("newNote");
+  const newNoteTop = document.getElementById("newNoteTop");
   const searchInput = document.getElementById("noteSearch");
   const sortSelect = document.getElementById("noteSort");
   const fs = document.getElementById("fs");
   const lh = document.getElementById("lh");
   const lw = document.getElementById("lw");
+  const fsOut = document.getElementById("fsOut");
+  const lhOut = document.getElementById("lhOut");
+  const lwOut = document.getElementById("lwOut");
   const fontPick = document.getElementById("fontPick");
   const theme = document.getElementById("theme");
   const themeIcon = document.getElementById("themeIcon");
@@ -382,7 +372,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const trashMax = 30;
   const trashDays = 30;
   const backupDays = 7;
-  const maxLinePaddingEm = 12;
+  const maxLinePaddingEm = 20;
   const maxFileSize = 5 * 1024 * 1024;
   const maxTextLen = 1000000;
   const maxImportNotes = 200;
@@ -1879,6 +1869,33 @@ document.addEventListener("DOMContentLoaded", function() {
     return Math.min(maxLinePaddingEm, Math.max(1, n));
   }
 
+  function measureForLineWidth(v) {
+    const n = clampLineWidth(v);
+    return Math.round(52 + n * 2.2) + "ch";
+  }
+
+  function syncRangeFill(el) {
+    if (!el) return;
+    const min = parseFloat(el.min);
+    const max = parseFloat(el.max);
+    const value = parseFloat(el.value);
+    const span = max - min;
+    const pct = span > 0 ? ((value - min) / span) * 100 : 0;
+    el.style.setProperty("--fill", pct + "%");
+  }
+
+  function syncRangeFills() {
+    syncRangeFill(fs);
+    syncRangeFill(lh);
+    syncRangeFill(lw);
+  }
+
+  function updateSettingOutputs() {
+    if (fsOut) fsOut.textContent = parseFloat(fs.value).toFixed(1) + "\u00d7";
+    if (lhOut) lhOut.textContent = parseFloat(lh.value).toFixed(1);
+    if (lwOut) lwOut.textContent = String(Math.round(clampLineWidth(lw.value)));
+  }
+
   function isReservedName(name) {
     const lower = String(name || "").toLowerCase();
     return lower === "__proto__" || lower === "constructor" || lower === "prototype";
@@ -1936,9 +1953,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function applyFontFamily() {
-    const stack = fontStackFor(currentFontId());
-    content.style.fontFamily = stack;
-    preview.style.fontFamily = stack;
+    content.style.fontFamily = fontStackFor(currentFontId());
     if (fontPick) fontPick.value = currentFontId();
   }
 
@@ -1946,22 +1961,18 @@ document.addEventListener("DOMContentLoaded", function() {
     const fsValue = fs.value;
     const lhValue = lh.value;
     const lwValue = String(clampLineWidth(lw.value));
+    const measure = measureForLineWidth(lwValue);
     const fontValue = fontPick && editorFonts[fontPick.value] ? fontPick.value : currentFontId();
-    const settingValues = "font-size:" + fsValue + "em;line-height:" + lhValue + ";padding-left:" + lwValue + "em;padding-right:" + lwValue + "em;";
+    const settingValues = "font-size:" + fsValue + "em;line-height:" + lhValue + ";max-width:" + measure + ";";
     content.style.fontSize = fsValue + "em";
     content.style.lineHeight = String(lhValue);
-    content.style.paddingLeft = lwValue + "em";
-    content.style.paddingRight = lwValue + "em";
+    content.style.maxWidth = measure;
     content.style.fontFamily = fontStackFor(fontValue);
-    if (previewOpen) {
-      preview.style.fontSize = fsValue + "em";
-      preview.style.lineHeight = String(lhValue);
-      preview.style.paddingLeft = lwValue + "em";
-      preview.style.paddingRight = lwValue + "em";
-      preview.style.fontFamily = fontStackFor(fontValue);
-    } else {
-      preview.style.fontFamily = fontStackFor(fontValue);
-    }
+    preview.style.fontSize = (parseFloat(fsValue) * 1.04).toFixed(2) + "em";
+    preview.style.lineHeight = String(lhValue);
+    preview.style.maxWidth = measure;
+    updateSettingOutputs();
+    syncRangeFills();
     safeSet("TextCove-settings", settingValues);
     safeSet("TextCove-settings-fs", fsValue);
     safeSet("TextCove-settings-lh", lhValue);
@@ -1971,24 +1982,23 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function applyStoredSettings() {
     const fsv = safeGet("TextCove-settings-fs");
-    if (fsv) fs.value = fsv;
     const lhv = safeGet("TextCove-settings-lh");
-    if (lhv) lh.value = lhv;
     const lwv = safeGet("TextCove-settings-lw");
+    if (fsv) fs.value = fsv;
+    if (lhv) lh.value = lhv;
     if (lwv) lw.value = lwv;
-    if (fontPick) fontPick.value = currentFontId();
-    applyFontFamily();
     const stored = safeGet("TextCove-settings");
     if (stored) {
-      content.style.fontSize = fs.value + "em";
-      content.style.lineHeight = String(lh.value);
-      content.style.paddingLeft = String(clampLineWidth(lw.value)) + "em";
-      content.style.paddingRight = String(clampLineWidth(lw.value)) + "em";
-      preview.style.fontSize = fs.value + "em";
-      preview.style.lineHeight = String(lh.value);
-      preview.style.paddingLeft = String(clampLineWidth(lw.value)) + "em";
-      preview.style.paddingRight = String(clampLineWidth(lw.value)) + "em";
+      const match = /font-size:([\d.]+)em;line-height:([\d.]+);padding-left:([\d.]+)em/.exec(stored);
+      if (match) {
+        if (!fsv) fs.value = match[1];
+        if (!lhv) lh.value = match[2];
+        if (!lwv) lw.value = match[3];
+      }
     }
+    if (fontPick) fontPick.value = currentFontId();
+    applyFontFamily();
+    textSettings();
   }
 
   function defaultTextSettings() {
@@ -2464,33 +2474,23 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   newNote.addEventListener("click", createNewNote);
+  if (newNoteTop) newNoteTop.addEventListener("click", createNewNote);
 
   fs.addEventListener("input", function() {
-    const val = fs.value;
-    content.style.fontSize = val + "em";
-    if (previewOpen) preview.style.fontSize = val + "em";
     textSettings();
   });
 
   lh.addEventListener("input", function() {
-    const val = lh.value;
-    content.style.lineHeight = val;
-    if (previewOpen) preview.style.lineHeight = val;
     textSettings();
   });
 
   lw.addEventListener("input", function() {
-    const val = String(clampLineWidth(lw.value));
-    content.style.paddingLeft = val + "em";
-    content.style.paddingRight = val + "em";
     textSettings();
   });
 
   if (fontPick) {
     fontPick.addEventListener("change", function() {
-      const stack = fontStackFor(fontPick.value);
-      content.style.fontFamily = stack;
-      preview.style.fontFamily = stack;
+      content.style.fontFamily = fontStackFor(fontPick.value);
       textSettings();
     });
   }

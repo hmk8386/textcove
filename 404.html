@@ -7,26 +7,26 @@
 	<title>Page not found - TextCove</title>
 	<meta name="description" content="This TextCove page does not exist.">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
 	<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+	<link rel="preload" href="assets/Newsreader-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link href="app.css" rel="stylesheet">
 </head>
-<body>
+<body class="page">
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="logo" viewBox="0 0 24 24" data-title="TextCove logo" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h9L19 8v12.5H5.5z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 11.5h7"/><path d="M8.5 15h7"/><path d="M8.5 18.5h3"/><circle cx="14.5" cy="18.5" r="1.1" fill="currentColor" stroke="none"/></symbol></defs></svg>
 <header role="banner">
 	<nav aria-label="Main">
-		<a href="./" style="font-weight: bold;">TextCove</a>
+		<a class="brand" href="./"><svg class="logo" aria-hidden="true"><use xlink:href="#logo"></use></svg><span class="brand-name">TextCove</span></a>
 	</nav>
 </header>
 
-<div class="overlay active" role="dialog" aria-modal="true" aria-label="Page not found">
-	<section>
-		<h1 class="notfound-code">404</h1>
-		<p>This page does not exist. It may have been moved, or the link is broken.</p>
-		<p><a class="notfound-back" href="./">Back to notes</a></p>
-	</section>
-</div>
+<main class="welcome notfound">
+	<p class="notfound-code">404</p>
+	<p class="welcome-lede">This page does not exist. It may have been moved, or the link is broken.</p>
+	<p><a class="notfound-back" href="./">Back to notes</a></p>
+</main>
 
 <script src="boot.js" defer></script>
 

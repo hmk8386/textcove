@@ -1,5 +1,5 @@
 "use strict";
-const cacheName = "textcove-88d77c87";
+const cacheName = "textcove-34497ad8";
 const assets = [
   "./",
   "./index.html",
@@ -9,6 +9,12 @@ const assets = [
   "./app.js",
   "./boot.js",
   "./assets/IBMPlexMono-Regular.woff2",
+  "./assets/Newsreader-Latin.woff2",
+  "./assets/Newsreader-LatinExt.woff2",
+  "./assets/Newsreader-Vietnamese.woff2",
+  "./assets/Newsreader-Italic-Latin.woff2",
+  "./assets/Newsreader-Italic-LatinExt.woff2",
+  "./assets/Newsreader-Italic-Vietnamese.woff2",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-192.png",

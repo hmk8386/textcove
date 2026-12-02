@@ -18,7 +18,7 @@
 	<meta name="twitter:title" content="Changelog - TextCove">
 	<meta name="twitter:description" content="All notable changes to TextCove, newest first.">
 	<meta name="twitter:image" content="https://tc.hmkkk.qzz.io/assets/screenshot-wide.png">
-	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
 	<link rel="manifest" href="manifest.webmanifest">
@@ -26,13 +26,14 @@
 	<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 	<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 	<link rel="apple-touch-icon" href="assets/icon-192.png">
+	<link rel="preload" href="assets/Newsreader-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link href="app.css" rel="stylesheet">
 </head>
-<body>
-<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="logo" viewBox="0 0 512 512"><title>TextCove logo</title><rect x="32" y="32" width="448" height="448" rx="64" fill="none" stroke="currentColor" stroke-width="32"/><rect x="112" y="160" width="288" height="24" rx="12" fill="currentColor"/><rect x="112" y="232" width="288" height="24" rx="12" fill="currentColor"/><rect x="112" y="304" width="288" height="24" rx="12" fill="currentColor"/><circle cx="112" cy="376" r="14"/><rect x="142" y="364" width="228" height="24" rx="12" fill="currentColor"/></symbol></defs></svg>
+<body class="page">
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="logo" viewBox="0 0 24 24" data-title="TextCove logo" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h9L19 8v12.5H5.5z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 11.5h7"/><path d="M8.5 15h7"/><path d="M8.5 18.5h3"/><circle cx="14.5" cy="18.5" r="1.1" fill="currentColor" stroke="none"/></symbol></defs></svg>
 <header role="banner">
 	<nav aria-label="Main">
-		<a href="./" style="font-weight: bold;"><svg class="logo" aria-hidden="true"><use xlink:href="#logo"></use></svg>TextCove</a>
+		<a class="brand" href="./"><svg class="logo" aria-hidden="true"><use xlink:href="#logo"></use></svg><span class="brand-name">TextCove</span></a>
 	</nav>
 </header>
 
@@ -41,6 +42,13 @@
 	<p class="lede">All notable changes to TextCove are documented here, newest first. Dates follow the project commit history.</p>
 
 	<h2>Hmkkk69's contributions (hmk8386's contributions and commits)</h2>
+	<h2>2026-12-02</h2>
+	<ul>
+		<li>Design: a complete editorial refresh. Warm paper, cove green and a self-hosted Newsreader serif replace the old flat look, while IBM Plex Mono stays on the editor and interface chrome. The writing canvas, toolbar, status bar, menus, dialogs and first-run page were rebuilt around one quiet, full-height layout.</li>
+		<li>UX: line icons, a visible New note action, live setting values and filled range tracks. Line width is now a readable measure in <code>ch</code> instead of padding, and the reading view always uses the serif face so the editor font choice stays an editor choice.</li>
+		<li>PWA: refreshed app icon, install screenshots and theme colors to match the new palette; the Newsreader files are self-hosted, cached and covered by the build hash.</li>
+	</ul>
+
 	<h2>2026-10-18</h2>
 	<ul>
 		<li>UX: deleting an empty note now warns that it will be deleted permanently, with a "Don't remind me next time & delete" button that disables the notice for good.</li>
