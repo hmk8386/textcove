@@ -5,6 +5,12 @@ Dates follow the project commit history.
 
 ## Hmkkk69's contributions (hmk8386's contributions and commits)
 
+## 2026-12-03
+
+- Design: refined the writing surface around IBM Plex Sans. Neutral off-white chrome, a white editor, a quieter cove-green accent, and Newsreader kept only for the wordmark and large page titles. The notes and settings panels are flatter and more compact, and the toolbar, footer, dialogs and first-run page were tightened to match.
+- UX: the editor font setting now applies to the preview too, the markdown hint steps aside when preview is open, and the editor no longer draws a focus ring around the whole page.
+- PWA: refreshed install screenshots and removed the unused Newsreader subsets; IBM Plex Sans is self-hosted, cached and covered by the build hash.
+
 ## 2026-12-02
 
 - Design: a complete editorial refresh. Warm paper, cove green and a self-hosted Newsreader serif replace the old flat look, while IBM Plex Mono stays on the editor and interface chrome. The writing canvas, toolbar, status bar, menus, dialogs and first-run page were rebuilt around one quiet, full-height layout.

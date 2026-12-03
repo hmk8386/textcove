@@ -10,8 +10,8 @@
   "orientation": "any",
   "dir": "auto",
   "lang": "en",
-  "background_color": "#f7f5ef",
-  "theme_color": "#f7f5ef",
+  "background_color": "#f6f6f4",
+  "theme_color": "#f6f6f4",
   "launch_handler": {
     "client_mode": "focus-existing"
   },

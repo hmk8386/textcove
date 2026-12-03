@@ -1612,6 +1612,14 @@ document.addEventListener("DOMContentLoaded", function() {
       content.style.display = "";
     }
   }
+  function hideMdHintOnPreview() {
+    if (!previewOpen) return;
+    const hint = document.getElementById("mdHint");
+    if (!hint) return;
+    hint.classList.remove("is-visible");
+    hint.setAttribute("aria-hidden", "true");
+  }
+
   function togglePreview(force) {
     if (isSplitView()) {
       const desired = typeof force === "boolean" ? force : preview.hidden;
@@ -1621,6 +1629,7 @@ document.addEventListener("DOMContentLoaded", function() {
       previewBtn.classList.toggle("preview-btn--active", previewOpen);
       previewBtn.setAttribute("aria-pressed", previewOpen ? "true" : "false");
       if (previewOpen) refreshPreview();
+      hideMdHintOnPreview();
       return;
     }
     previewOpen = typeof force === "boolean" ? force : !previewOpen;
@@ -1630,6 +1639,7 @@ document.addEventListener("DOMContentLoaded", function() {
     previewBtn.setAttribute("aria-pressed", previewOpen ? "true" : "false");
     if (previewOpen) refreshPreview();
     else content.focus();
+    hideMdHintOnPreview();
   }
 
   function readFileAsText(file) {
@@ -1934,11 +1944,12 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   const editorFonts = {
-    ibm: "\"IBM Plex Mono\", \"Roboto Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-    sysMono: "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
-    consolas: "Consolas, Menlo, Monaco, \"Courier New\", monospace",
+    ibm: "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
     sysSans: "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-    serif: "Georgia, \"Times New Roman\", Times, serif"
+    serif: "Georgia, \"Times New Roman\", Times, serif",
+    mono: "\"IBM Plex Mono\", \"Roboto Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    sysMono: "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+    consolas: "Consolas, Menlo, Monaco, \"Courier New\", monospace"
   };
 
   function currentFontId() {
@@ -1968,6 +1979,7 @@ document.addEventListener("DOMContentLoaded", function() {
     content.style.lineHeight = String(lhValue);
     content.style.maxWidth = measure;
     content.style.fontFamily = fontStackFor(fontValue);
+    preview.style.fontFamily = fontStackFor(fontValue);
     preview.style.fontSize = (parseFloat(fsValue) * 1.04).toFixed(2) + "em";
     preview.style.lineHeight = String(lhValue);
     preview.style.maxWidth = measure;
@@ -2490,7 +2502,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
   if (fontPick) {
     fontPick.addEventListener("change", function() {
-      content.style.fontFamily = fontStackFor(fontPick.value);
       textSettings();
     });
   }

@@ -18,7 +18,7 @@
 	<meta name="twitter:title" content="Changelog - TextCove">
 	<meta name="twitter:description" content="All notable changes to TextCove, newest first.">
 	<meta name="twitter:image" content="https://tc.hmkkk.qzz.io/assets/screenshot-wide.png">
-	<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
 	<link rel="manifest" href="manifest.webmanifest">
@@ -26,6 +26,7 @@
 	<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 	<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 	<link rel="apple-touch-icon" href="assets/icon-192.png">
+	<link rel="preload" href="assets/IBMPlexSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/Newsreader-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link href="app.css" rel="stylesheet">
 </head>
@@ -42,6 +43,13 @@
 	<p class="lede">All notable changes to TextCove are documented here, newest first. Dates follow the project commit history.</p>
 
 	<h2>Hmkkk69's contributions (hmk8386's contributions and commits)</h2>
+	<h2>2026-12-03</h2>
+	<ul>
+		<li>Design: refined the writing surface around IBM Plex Sans. Neutral off-white chrome, a white editor, a quieter cove-green accent, and Newsreader kept only for the wordmark and large page titles. The notes and settings panels are flatter and more compact, and the toolbar, footer, dialogs and first-run page were tightened to match.</li>
+		<li>UX: the editor font setting now applies to the preview too, the markdown hint steps aside when preview is open, and the editor no longer draws a focus ring around the whole page.</li>
+		<li>PWA: refreshed install screenshots and removed the unused Newsreader subsets; IBM Plex Sans is self-hosted, cached and covered by the build hash.</li>
+	</ul>
+
 	<h2>2026-12-02</h2>
 	<ul>
 		<li>Design: a complete editorial refresh. Warm paper, cove green and a self-hosted Newsreader serif replace the old flat look, while IBM Plex Mono stays on the editor and interface chrome. The writing canvas, toolbar, status bar, menus, dialogs and first-run page were rebuilt around one quiet, full-height layout.</li>

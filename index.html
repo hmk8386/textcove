@@ -20,7 +20,7 @@
 	<meta name="twitter:title" content="TextCove">
 	<meta name="twitter:description" content="A fast, private notepad that lives in your browser. Offline-ready, auto-saved, with markdown preview and search.">
 	<meta name="twitter:image" content="https://tc.hmkkk.qzz.io/assets/screenshot-wide.png">
-	<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
 	<meta name="mobile-web-app-capable" content="yes">
@@ -28,8 +28,8 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
 	<meta name="apple-mobile-web-app-title" content="TextCove">
 	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<link rel="preload" href="assets/IBMPlexSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/Newsreader-Latin.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="assets/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="manifest" href="manifest.webmanifest">
 	<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 	<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -101,11 +101,12 @@
 						<span class="setting-name"><svg aria-hidden="true"><use xlink:href="#icon-font"></use></svg><label for="fontPick">Editor font</label></span>
 					</div>
 					<select id="fontPick" aria-label="Editor font">
-						<option value="ibm">IBM Plex Mono</option>
-						<option value="sysMono">System Mono</option>
-						<option value="consolas">Consolas / Menlo</option>
+						<option value="ibm">IBM Plex Sans</option>
 						<option value="sysSans">System Sans</option>
 						<option value="serif">Georgia Serif</option>
+						<option value="mono">IBM Plex Mono</option>
+						<option value="sysMono">System Mono</option>
+						<option value="consolas">Consolas / Menlo</option>
 					</select>
 				</li>
 			</ul>
